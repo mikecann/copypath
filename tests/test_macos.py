@@ -68,6 +68,15 @@ class MacLauncherTests(unittest.TestCase):
         self.run_command(str(self.bin / "copypath"), ".")
         self.assertIn("UTF-8", self.clipboard.read_text())
 
+    def test_help_prints_usage_and_leaves_the_clipboard_alone(self):
+        # Agents try --help first; it used to copy "<cwd>/--help" over what Mike had copied.
+        self.install()
+        for flag in ("--help", "-h"):
+            with self.subTest(flag=flag):
+                result = self.run_command(str(self.bin / "copypath"), flag)
+                self.assertIn("Usage: copypath", result.stdout)
+                self.assertFalse(self.clipboard.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

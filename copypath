@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  echo "Usage: copypath [path]   copy the full path of a file or folder (default: this folder) to the clipboard"
+  exit 0
+fi
+
 if [[ $# -eq 0 ]]; then
   path="."
 else

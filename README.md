@@ -68,6 +68,7 @@ On macOS the same command uses `/` paths:
 copypath
 copypath ./README.md
 copypath "/Users/me/some folder"
+copypath --help              # usage; the clipboard is left alone
 ```
 
 The Windows script also handles PowerShell provider paths. The macOS launcher normalizes filesystem paths, without resolving symbolic links. Both print `Copied:` followed by the path.
@@ -87,7 +88,7 @@ There's no build step. Run the scripts directly or use the installed command.
 ```sh
 pwsh -NoProfile -File tests/run-tests.ps1
 python3 -m unittest discover -s tests -v
-bash -n copypath install.sh
+for f in copypath install.sh; do bash -n "$f"; done
 ```
 
 The tests run the real scripts with a mocked clipboard writer and temporary install directories. CI checks PowerShell parsing and tests on Windows, plus shell syntax and launcher tests on macOS. Actual Windows clipboard and terminal integration still need a Windows smoke test.

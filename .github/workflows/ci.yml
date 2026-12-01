@@ -32,6 +32,6 @@ jobs:
         with:
           python-version: '3.x'
       - name: Check shell syntax
-        run: bash -n copypath install.sh
+        run: for f in copypath install.sh; do bash -n "$f"; done
       - name: Test macOS install and launcher
         run: python3 -m unittest discover -s tests -v
