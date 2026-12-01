@@ -8,5 +8,6 @@ else
 fi
 
 resolved="$(python3 -c 'import os, sys; print(os.path.abspath(os.path.normpath(sys.argv[1])))' "$path")"
-printf '%s' "$resolved" | pbcopy
+# pbcopy decodes by locale, and launchd or ssh may give it C, which garbles non-ASCII paths.
+printf '%s' "$resolved" | LC_ALL=en_US.UTF-8 pbcopy
 echo "Copied: $resolved"
