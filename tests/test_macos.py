@@ -59,6 +59,15 @@ class MacLauncherTests(unittest.TestCase):
                                  if os.path.isabs(argument) else
                                  os.path.normpath(str(self.root / argument)))
 
+    def test_pbcopy_reads_utf8_whatever_the_callers_locale(self):
+        # pbcopy decodes its input by locale; under LC_ALL=C (launchd, ssh) "Café" would be garbled.
+        self.install()
+        (self.bin / "pbcopy").write_text('#!/bin/sh\ncat > /dev/null\nprintf %s "${LC_ALL:-}" > "$TEST_CLIPBOARD"\n')
+        self.env = {k: v for k, v in self.env.items() if not k.startswith("LC_") and k != "LANG"}
+        self.env["LC_ALL"] = "C"
+        self.run_command(str(self.bin / "copypath"), ".")
+        self.assertIn("UTF-8", self.clipboard.read_text())
+
 
 if __name__ == "__main__":
     unittest.main()
